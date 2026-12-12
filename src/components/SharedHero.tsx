@@ -69,8 +69,8 @@ export function SharedHero() {
       </div>
 
       {/* Hero content — aligned with chat bar (max-w-3xl) */}
-      <div className="max-w-3xl w-full mx-auto px-6 pt-20 sm:pt-32 z-10 relative">
-        <div className="flex flex-col items-start gap-3 sm:gap-6 mt-4 sm:mt-12 mb-16">
+      <div className="max-w-3xl w-full mx-auto px-6 pt-20 sm:pt-32 sm:[@media(max-height:720px)]:pt-24 z-10 relative">
+        <div className="flex flex-col items-start gap-3 sm:gap-6 mt-4 sm:mt-12 sm:[@media(max-height:720px)]:mt-4 mb-16">
 
           {/* Identity pill */}
           <motion.div
@@ -88,7 +88,7 @@ export function SharedHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-            className="text-5xl sm:text-7xl font-bold tracking-tighter text-(--foreground) leading-[1.1]"
+            className="text-5xl sm:text-7xl sm:[@media(max-height:720px)]:text-6xl font-bold tracking-tighter text-(--foreground) leading-[1.1]"
           >
             Gaurav Shetty. <br />
             <span className="text-(--muted-foreground) font-medium">AI Engineer.</span>
@@ -125,13 +125,13 @@ export function SharedHero() {
             ))}
           </motion.div>
 
-          {/* Mode hint — hidden on mobile in chat mode (input is already visible), shown on desktop and always in classic */}
+          {/* Mode hint — in chat mode, hidden on mobile and on short screens where it would collide with the fixed chat bar (the chips and input are already visible); always shown in classic */}
           {hintState !== "hidden" && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-              className={`mt-8 ${mode === "chat" ? "hidden sm:block" : ""}`}
+              className={`mt-8 ${mode === "chat" ? "hidden sm:block sm:[@media(max-height:879px)]:hidden" : ""}`}
             >
               <a
                 href={mode === "classic" ? "#about" : undefined}
