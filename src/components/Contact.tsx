@@ -17,7 +17,7 @@ const contactLinks = [
     icon: Linkedin,
     label: "LinkedIn",
     href: personal.social.linkedin,
-    display: "linkedin.com/in/gaurav-shetty",
+    display: "linkedin.com/in/gauravshetty98",
   },
   {
     icon: Github,

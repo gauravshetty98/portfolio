@@ -6,6 +6,7 @@ import { Github, Linkedin, BookOpen, ArrowDown } from "lucide-react";
 import { personal } from "@/data/personal";
 import { useMode } from "./ModeProvider";
 import { ScrambleText } from "./ScrambleText";
+import { RotatingTitle } from "./RotatingTitle";
 
 const navItems = [
   { label: "About", href: "#about" },
@@ -16,8 +17,10 @@ const navItems = [
   { label: "Contact", href: "#contact" },
 ];
 
+const TITLES = ["AI Engineer", "Product Lead", "Founding Engineer", "Data Scientist"];
+
 const SUBTITLE =
-  "Currently building agentic systems at EverCurrent that plug into enterprise tools like Jira, GitHub, Teams, Outlook and more to solve coordination, visibility and knowledge retrieval.";
+  "At EverCurrent I build the AI product hardware companies use to run procurement, production scheduling and inventory, owning it end to end: I talk to customers, run UX testing, and write most of the code, from AI agents to the frontend.";
 
 const socialLinks = [
   { icon: Linkedin, href: personal.social.linkedin, label: "LinkedIn" },
@@ -83,7 +86,7 @@ export function SharedHero() {
             </span>
           </motion.div>
 
-          {/* Main title — never changes */}
+          {/* Main title: name stays, the role rotates */}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -91,7 +94,10 @@ export function SharedHero() {
             className="text-5xl sm:text-7xl sm:[@media(max-height:720px)]:text-6xl font-bold tracking-tighter text-(--foreground) leading-[1.1]"
           >
             Gaurav Shetty. <br />
-            <span className="text-(--muted-foreground) font-medium">AI Engineer.</span>
+            {/* smaller on phones so the longest title stays on one line */}
+            <span className="text-(--muted-foreground) font-medium text-[2.15rem] sm:text-7xl sm:[@media(max-height:720px)]:text-6xl">
+              <RotatingTitle titles={TITLES} />
+            </span>
           </motion.h1>
 
           {/* Scrambling subtitle */}
@@ -99,9 +105,9 @@ export function SharedHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-            className="text-sm sm:text-lg text-(--muted-foreground) max-w-xl leading-relaxed font-light line-clamp-3 sm:line-clamp-none"
+            className="text-sm sm:text-lg sm:[@media(max-height:720px)]:text-base text-(--muted-foreground) max-w-xl leading-relaxed font-light"
           >
-            <ScrambleText text={SUBTITLE} speed={30} />
+            <ScrambleText text={SUBTITLE} speed={30} duration={1500} />
           </motion.p>
 
           {/* Social links */}

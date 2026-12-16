@@ -3,10 +3,10 @@ export const personal = {
   title: "AI Engineer & Data Scientist",
   subtitle: "Masters in Data Science",
   bio: "Data is more than numbers — it's a roadmap to the future. With expertise in AI, statistics, and predictive modeling, I develop systems that analyze, optimize, and forecast, helping businesses and researchers stay ahead of the curve.",
-  email: "gaurav.shetty@rutgers.edu",
+  email: "gaurav.shetty276@gmail.com",
   profileImage: "/assets/profilepic.jpeg",
   social: {
-    linkedin: "https://www.linkedin.com/in/gaurav-shetty-3762a8150/",
+    linkedin: "https://www.linkedin.com/in/gauravshetty98/",
     github: "https://github.com/gauravshetty98",
     googleScholar:
       "https://scholar.google.com/citations?user=lbqhXNoAAAAJ&hl=en",
