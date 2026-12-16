@@ -25,14 +25,14 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     id: "evercurrent",
-    company: "Evercurrent",
+    company: "EverCurrent",
     role: "AI & Data Science Engineer",
     period: "Jan 2026 - Current",
     startDate: "Jan 2026",
     endDate: "Current",
     logo: "/assets/evercurrent_logo_dark.svg",
     description:
-      "Evercurrent is a workforce development platform focused on operational efficiency and skills management. As a Full Stack Software Engineer, I contribute across the entire stack — from core backend workflows and third-party integrations to analytics infrastructure and frontend user experience. My work spans building major product features, shipping integrations end-to-end, standing up analytics pipelines, and refining platform UX.",
+      "EverCurrent builds AI agents for hardware teams that plug into the tools they already use, like Jira, GitHub, Slack, Teams and Outlook, to solve coordination, visibility and knowledge retrieval. As an AI & Data Science Engineer, I work across the stack, from agent skills, workflows and third-party integrations to analytics infrastructure and frontend user experience.",
     projects: [
       {
         title: "Building a Skills Architecture for AI Agents to Learn and Execute Custom Workflows",

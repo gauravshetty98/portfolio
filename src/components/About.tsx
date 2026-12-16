@@ -23,7 +23,7 @@ export function About() {
               {personal.bio}
             </p>
             <p className="text-lg text-(--muted-foreground) leading-relaxed font-light">
-              When I'm not training models or architecting AI agents, I enjoy exploring new technologies and building tools that make life easier. I believe that building great systems requires stepping back, observing the world, and finding inspiration outside of the codebase.
+              When I&apos;m not training models or architecting AI agents, I enjoy exploring new technologies and building tools that make life easier. I believe that building great systems requires stepping back, observing the world, and finding inspiration outside of the codebase.
             </p>
           </motion.div>
 
