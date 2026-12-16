@@ -39,6 +39,6 @@ export const personal = {
     { value: "5+", unit: "years", label: "shipping, from telecom architecture to AI agents" },
     { value: "0→1", unit: "product", label: "founding product engineer at EverCurrent" },
     { value: "15+", unit: "integrations", label: "connectors and MCP servers built for AI agents" },
-    { value: "<10%", unit: "error", label: "on enrollment forecasts at Philadelphia Gas Works" },
+    { value: "<8%", unit: "error", label: "on enrollment forecasts at Philadelphia Gas Works" },
   ],
 };
