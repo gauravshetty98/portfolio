@@ -2,7 +2,7 @@ export const personal = {
   name: "Gaurav Shetty",
   title: "AI Engineer & Data Scientist",
   subtitle: "Masters in Data Science",
-  bio: "Data is more than numbers — it's a roadmap to the future. With expertise in AI, statistics, and predictive modeling, I develop systems that analyze, optimize, and forecast, helping businesses and researchers stay ahead of the curve.",
+  bio: "Currently founding product engineer at EverCurrent, building the AI product hardware companies use to run procurement, production scheduling and inventory. I sit in the customer calls, run the UX testing groups, then write the agents, backend and frontend that ship the fix. Before this: AI Engineering at Shiom, Data Scientist at Philadelphia Gas Works, and three years architecting telecom systems at Reliance Jio, India's largest carrier.",
   email: "gaurav.shetty276@gmail.com",
   profileImage: "/assets/profilepic.jpeg",
   social: {
@@ -36,8 +36,9 @@ export const personal = {
     }
   ],
   stats: [
-    { label: "Years Experience", value: "4+" },
-    { label: "Research Papers", value: "2" },
-    { label: "Models & Systems", value: "15+" },
+    { value: "5+", unit: "years", label: "shipping, from telecom architecture to AI agents" },
+    { value: "0→1", unit: "product", label: "founding product engineer at EverCurrent" },
+    { value: "15+", unit: "integrations", label: "connectors and MCP servers built for AI agents" },
+    { value: "<10%", unit: "error", label: "on enrollment forecasts at Philadelphia Gas Works" },
   ],
 };
