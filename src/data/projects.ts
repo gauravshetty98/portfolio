@@ -1,3 +1,5 @@
+import type { GlyphMotif } from "@/components/GlyphArt";
+
 export interface Project {
   slug: string;
   title: string;
@@ -8,6 +10,8 @@ export interface Project {
   keywords: string[];
   thumbnail: string;
   featured: boolean;
+  /** Generative art motif shown on featured cards */
+  art?: GlyphMotif;
   githubUrl?: string;
   liveUrl?: string;
   sections: {
@@ -46,6 +50,7 @@ export const projects: Project[] = [
     ],
     thumbnail: "/assets/metalearn.jpeg",
     featured: true,
+    art: "loss-curve",
     githubUrl:
       "https://github.com/gauravshetty98/Rubick-Automating-Loss-Function-Generation-Using-LLMs",
     sections: {
@@ -103,6 +108,7 @@ export const projects: Project[] = [
     ],
     thumbnail: "/assets/nextbuys.jpeg",
     featured: true,
+    art: "cart",
     githubUrl: "https://github.com/gauravshetty98/NextBuys",
     liveUrl: "https://nextbuys.co",
     sections: {
@@ -181,6 +187,7 @@ export const projects: Project[] = [
     ],
     thumbnail: "/assets/attack.jpeg",
     featured: true,
+    art: "hacker",
     githubUrl:
       "https://github.com/gauravshetty98/Inference-Attack-On-Insurance-Claim-Model/blob/main/RobustML.ipynb",
     sections: {

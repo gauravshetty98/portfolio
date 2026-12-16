@@ -3,10 +3,98 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { projects, projectCategories } from "@/data/projects";
-import { SectionHeading } from "./SectionHeading";
 import Link from "next/link";
-import { basePath } from "@/lib/utils";
+import { projects, projectCategories, type Project } from "@/data/projects";
+import { SectionHeading } from "./SectionHeading";
+import { GlyphArt, GLYPH_CAPTIONS } from "./GlyphArt";
+import { ScrambleText } from "./ScrambleText";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+function FeaturedCard({ project, index, wide }: { project: Project; index: number; wide: boolean }) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.4, delay: index * 0.06 }}
+      className={wide ? "md:col-span-2" : ""}
+    >
+      <Link
+        href={`/projects/${project.slug}`}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
+        className="group flex flex-col h-full rounded-xl overflow-hidden border border-(--border)/60
+          bg-(--muted)/15 hover:border-(--muted-foreground)/40 transition-colors duration-300"
+      >
+        <div className="relative h-60 border-b border-(--border)/60 bg-(--background)/60">
+          {project.art && <GlyphArt motif={project.art} active={hovered} />}
+          <span className="absolute top-3 left-4 font-mono text-[11px] tracking-widest text-(--muted-foreground)">
+            {pad(index + 1)}
+          </span>
+          {project.art && (
+            <span className="absolute bottom-3 right-3 px-1.5 py-0.5 rounded bg-(--background) font-mono text-[11px] text-(--muted-foreground)">
+              {GLYPH_CAPTIONS[project.art]}
+            </span>
+          )}
+          <ArrowUpRight
+            className="absolute top-3 right-3 w-4 h-4 text-(--muted-foreground) opacity-0 -translate-x-1 translate-y-1
+              group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300"
+          />
+        </div>
+        <div className="flex flex-col flex-1 p-6">
+          <h3 className="font-bold text-xl tracking-tight text-(--foreground)">{project.shortTitle}</h3>
+          <p className="mt-2 text-sm text-(--muted-foreground) font-light leading-relaxed line-clamp-2">
+            {project.shortDescription}
+          </p>
+          <p className="mt-auto pt-5 font-mono text-xs text-(--muted-foreground)/80 truncate">
+            {project.keywords.slice(0, 4).join("  ·  ")}
+          </p>
+        </div>
+      </Link>
+    </motion.div>
+  );
+}
+
+function IndexRow({ project, index }: { project: Project; index: number }) {
+  const [hoverKey, setHoverKey] = useState(0);
+
+  return (
+    <motion.li
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.35, delay: index * 0.04 }}
+      className="border-b border-(--border)/60"
+    >
+      <Link
+        href={`/projects/${project.slug}`}
+        onMouseEnter={() => setHoverKey((k) => k + 1)}
+        className="group grid grid-cols-[2.5rem_1fr_auto] md:grid-cols-[3rem_16rem_1fr_auto] items-baseline gap-x-4 py-5 px-2 -mx-2
+          rounded-md hover:bg-(--muted)/25 transition-colors duration-300"
+      >
+        <span className="font-mono text-xs text-(--muted-foreground)">
+          {hoverKey === 0 ? pad(index + 1) : <ScrambleText key={hoverKey} text={pad(index + 1)} animateOnMount speed={35} />}
+        </span>
+        <span className="font-semibold text-(--foreground) tracking-tight">{project.shortTitle}</span>
+        <span className="hidden md:block text-sm text-(--muted-foreground) font-light truncate">
+          {project.shortDescription}
+        </span>
+        <ArrowUpRight
+          className="w-4 h-4 self-center text-(--muted-foreground) group-hover:text-(--foreground)
+            group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300"
+        />
+        <span className="col-start-2 md:col-start-3 mt-1 font-mono text-[11px] text-(--muted-foreground)/70 truncate">
+          {project.keywords.slice(0, 3).join("  ·  ")}
+        </span>
+      </Link>
+    </motion.li>
+  );
+}
 
 export function ProjectGrid() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -15,6 +103,10 @@ export function ProjectGrid() {
     activeCategory === "all"
       ? projects
       : projects.filter((p) => p.category.includes(activeCategory));
+  const featured = filtered.filter((p) => p.featured && p.art);
+  const rest = filtered.filter((p) => !(p.featured && p.art));
+  const countFor = (id: string) =>
+    id === "all" ? projects.length : projects.filter((p) => p.category.includes(id)).length;
 
   return (
     <section id="projects" className="py-24">
@@ -24,91 +116,62 @@ export function ProjectGrid() {
           subtitle="Building intelligent systems is more than just a profession — it's my passion."
         />
 
-        {/* Filter tabs */}
+        {/* Filters — bracketed like the Chat / Classic switch */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          className="flex flex-wrap gap-2 mb-12"
+          className="flex flex-wrap gap-x-6 gap-y-2 mb-10 font-mono text-xs uppercase tracking-widest"
         >
-          {projectCategories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`px-5 py-2.5 text-sm font-medium rounded-full transition-all duration-300 ${
-                activeCategory === cat.id
-                  ? "bg-(--foreground) text-(--background)"
-                  : "bg-(--muted)/50 text-(--muted-foreground) hover:bg-(--border)/50 hover:text-(--foreground)"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+          {projectCategories.map((cat) => {
+            const active = activeCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                aria-pressed={active}
+                className={`transition-colors duration-200 ${
+                  active ? "text-(--foreground)" : "text-(--muted-foreground) hover:text-(--foreground)"
+                }`}
+              >
+                {active ? "[ " : ""}
+                {cat.label}
+                <span className="text-(--muted-foreground)/60"> {countFor(cat.id)}</span>
+                {active ? " ]" : ""}
+              </button>
+            );
+          })}
         </motion.div>
 
-        {/* Project cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((project, i) => (
-            <motion.div
-              key={project.slug}
-              layout
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className={`group ${project.featured && i === 0 ? "md:col-span-2" : ""}`}
-            >
-              <Link href={`/projects/${project.slug}`}>
-                <div
-                  className="h-full rounded-3xl overflow-hidden bg-(--muted)/20
-                    border border-(--border)/50 hover:border-(--border)
-                    transition-all duration-300"
-                >
-                  <div className="relative overflow-hidden aspect-video">
-                    <img
-                      src={basePath(project.thumbnail)}
-                      alt={project.shortTitle}
-                      className="w-full h-full object-cover transition-all
-                        duration-500 group-hover:scale-105"
-                    />
-                    <div
-                      className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100
-                        transition-opacity duration-300 flex items-end justify-end p-6"
-                    >
-                      <div
-                        className="w-12 h-12 rounded-full bg-white/90 backdrop-blur-sm
-                          flex items-center justify-center text-black"
-                      >
-                        <ArrowUpRight className="w-5 h-5" />
-                      </div>
-                    </div>
-                  </div>
+        {featured.length > 0 && (
+          <div
+            className={`grid grid-cols-1 gap-5 ${
+              featured.length >= 3 ? "md:grid-cols-2 lg:grid-cols-4" : featured.length === 2 ? "md:grid-cols-2" : ""
+            }`}
+          >
+            {featured.map((project, i) => (
+              <FeaturedCard
+                key={`${activeCategory}-${project.slug}`}
+                project={project}
+                index={i}
+                wide={i === 0 && featured.length >= 3}
+              />
+            ))}
+          </div>
+        )}
 
-                  <div className="p-6 sm:p-8">
-                    <h3 className="font-bold text-xl sm:text-2xl mb-3 tracking-tight text-(--foreground) group-hover:underline decoration-2 underline-offset-4">
-                      {project.shortTitle}
-                    </h3>
-                    <p className="text-base text-(--muted-foreground) mb-6 line-clamp-2 font-light leading-relaxed">
-                      {project.shortDescription}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {project.keywords.slice(0, 4).map((kw) => (
-                        <span
-                          key={kw}
-                          className="px-3 py-1.5 text-xs font-medium rounded-full
-                            bg-(--muted) text-(--muted-foreground)"
-                        >
-                          {kw}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
+        {rest.length > 0 && (
+          <ul className={`${featured.length > 0 ? "mt-14" : ""} border-t border-(--border)/60`}>
+            {rest.map((project, i) => (
+              <IndexRow
+                key={`${activeCategory}-${project.slug}`}
+                project={project}
+                index={featured.length + i}
+              />
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

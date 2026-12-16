@@ -8,8 +8,10 @@ interface ScrambleTextProps {
   text: string;
   /** Delay in ms before animation starts (default 0) */
   delay?: number;
-  /** Duration per character reveal in ms (default 40) */
+  /** Frame interval in ms (default 40); without `duration`, half a character is revealed per frame */
   speed?: number;
+  /** Total scramble-in time in ms, whatever the text length (overrides the per-character pace) */
+  duration?: number;
   /** Called when the scramble-in animation finishes */
   onComplete?: () => void;
   /** Scramble from empty on first mount instead of showing text immediately */
@@ -24,6 +26,7 @@ export function ScrambleText({
   text,
   delay = 0,
   speed = 40,
+  duration,
   onComplete,
   animateOnMount = false,
   exiting = false,
@@ -88,6 +91,7 @@ export function ScrambleText({
     const targetText = text;
     let iteration = 0;
     const maxLength = Math.max(prevTextRef.current.length, targetText.length);
+    const step = duration ? Math.max(0.5, targetText.length / Math.max(1, duration / speed)) : 0.5;
 
     timeoutRef.current = setTimeout(() => {
       frameRef.current = setInterval(() => {
@@ -104,7 +108,7 @@ export function ScrambleText({
         setDisplay(resolved);
         displayRef.current = resolved;
 
-        iteration += 0.5;
+        iteration += step;
 
         if (iteration >= targetText.length) {
           clearInterval(frameRef.current!);
@@ -121,7 +125,7 @@ export function ScrambleText({
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text, delay, speed, onComplete, exiting]);
+  }, [text, delay, speed, duration, onComplete, exiting]);
 
   return <span>{display}</span>;
 }
