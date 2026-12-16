@@ -10,6 +10,18 @@ export interface ExperienceProject {
   link?: { url: string; text: string };
 }
 
+export interface Highlight {
+  text: string;
+  problem: string;
+  built: string;
+  result: string;
+  image?: string;
+  /** Headline number shown next to the bullet. */
+  metric?: { value: string; label: string };
+  /** Short qualitative impact, shown in place of a metric when there's no number. */
+  outcome?: string;
+}
+
 export interface Experience {
   id: string;
   company: string;
@@ -18,7 +30,13 @@ export interface Experience {
   startDate: string;
   endDate: string;
   logo: string;
+  /** Long-form description, used by the chatbot. */
   description: string;
+  /** One-line summary shown on the site. */
+  summary: string;
+  /** Impact bullets. Each opens a short story on the site. */
+  highlights: Highlight[];
+  tags: string[];
   projects: ExperienceProject[];
 }
 
@@ -26,13 +44,69 @@ export const experiences: Experience[] = [
   {
     id: "evercurrent",
     company: "EverCurrent",
-    role: "AI & Data Science Engineer",
+    role: "Founding Product Engineer",
     period: "Jan 2026 - Current",
     startDate: "Jan 2026",
     endDate: "Current",
     logo: "/assets/evercurrent_logo_dark.svg",
     description:
       "EverCurrent builds AI agents for hardware teams that plug into the tools they already use, like Jira, GitHub, Slack, Teams and Outlook, to solve coordination, visibility and knowledge retrieval. As an AI & Data Science Engineer, I work across the stack, from agent skills, workflows and third-party integrations to analytics infrastructure and frontend user experience.",
+    summary:
+      "Building the AI product hardware teams use to run procurement, production scheduling and inventory.",
+    highlights: [
+      {
+        text: "Turned enterprise customer requests into shipped features, from discovery call to release",
+        problem: "Each enterprise hardware team works differently, and the product had to fit how they actually run.",
+        built: "Lead discovery calls with enterprise customers and UX testing groups with real users, then build the fix across agents, backend and frontend.",
+        result: "Customer requests go from first call to shipped feature in about 2 weeks.",
+        metric: { value: "2 wks", label: "request \u2192 feature" },
+      },
+      {
+        text: "Cut errors in users' workflows with a skills system that runs each team's own process",
+        problem: "Agents could answer questions, but couldn't follow how a team actually works.",
+        built: "A process-based skills workflow, plus a map that links the knowledge base to each product.",
+        result: "20% fewer errors in users' workflows. Shipped as a core platform feature.",
+        metric: { value: "\u221220%", label: "workflow errors" },
+      },
+      {
+        text: "Put agents inside the tools teams already use, through integrations and MCP servers I built",
+        problem: "Agents were cut off from GitHub, Slack, Teams, Outlook and Jira, where the work happens.",
+        built: "Integrations and MCP servers, including GitHub from scratch, on one unified sync pipeline.",
+        result: "Fewer sync failures, more consistent data and less upkeep.",
+        metric: { value: "15+", label: "tools connected" },
+      },
+      {
+        text: "Saved users hours every month with scheduled automations that let agents follow up on their own",
+        problem: "Agents only did something when a person opened a chat.",
+        built: "Conversation scheduling, notifications and a rebuilt email system, plus real-time chat fixes.",
+        result: "About 30 hours saved per user each month, as agents send updates and follow-ups on a schedule.",
+        metric: { value: "30 hrs", label: "saved / user / month" },
+      },
+      {
+        text: "Roadmap decisions now run on usage data the team trusts, after I rebuilt product analytics",
+        outcome: "data-led roadmap",
+        problem: "Events were firing twice and sign-ups couldn't be traced to their source.",
+        built: "Backend tracking in Amplitude with UTM and user attribution, and fixed the duplicate events.",
+        result: "Product and marketing now plan with numbers they trust.",
+      },
+    ],
+    tags: [
+      "LLMs",
+      "OpenAI SDK",
+      "Sub-agent architecture",
+      "FastMCP",
+      "Weaviate",
+      "Langfuse",
+      "Python",
+      "FastAPI",
+      "React",
+      "SQL",
+      "AWS",
+      "Docker",
+      "Amplitude",
+      "Customer discovery",
+      "UX research",
+    ],
     projects: [
       {
         title: "Building a Skills Architecture for AI Agents to Learn and Execute Custom Workflows",
@@ -106,6 +180,32 @@ export const experiences: Experience[] = [
     logo: "/assets/shiom_logo.jpeg",
     description:
       "Shiom is a start-up with a mission of cleaning the internet by providing ways to efficiently clean, transform and dig deep into underlying patterns in the data with their patented algorithms. As an AI Engineer, my work revolves around managing, optimizing and tracking performance metrics of these algorithms. It involves researching traditional and emerging technologies (Agentic AI & LLMs) which could help in solving problems faced by the company and its partners. Currently exploring AI generated data, patterns among them and algorithms to identify such data among many other projects.",
+    summary:
+      "Built LLM and RAG systems for a startup cleaning and standardising messy web data.",
+    highlights: [
+      {
+        text: "Cut hours of manual research with RAG-powered semantic search over unstructured data",
+        problem: "Finding answers in huge, messy datasets took hours of manual research.",
+        built: "Retrieval-augmented generation pipelines using embeddings and vector search.",
+        result: "About 10 hours of manual research saved every week. Fast, accurate search became a core platform capability.",
+        metric: { value: "10 hrs", label: "saved / week" },
+      },
+      {
+        text: "Lifted model accuracy by turning raw data from many sources into clean training sets",
+        problem: "Inconsistent source data was holding back model quality.",
+        built: "A standardisation pipeline across sources, while running the ML models and GPU clusters.",
+        result: "Model accuracy up 4% on cleaner, standardised training data.",
+        metric: { value: "+4%", label: "model accuracy" },
+      },
+      {
+        text: "Ended manual reporting with automated ML pipelines and live dashboards",
+        problem: "Stakeholders waited on manual reports to see model results.",
+        built: "Pipelines that stream model outputs to AWS S3 and into live dashboards.",
+        result: "About 5 hours a week of manual reporting gone. Results are visible in real time.",
+        metric: { value: "5 hrs", label: "saved / week" },
+      },
+    ],
+    tags: ["RAG", "Vector DBs", "OpenAI SDK", "PyTorch", "AWS", "Docker"],
     projects: [
       {
         title: "LLM-Based RAG Pipelines for Semantic Search & Knowledge Retrieval",
@@ -148,13 +248,56 @@ export const experiences: Experience[] = [
   {
     id: "pgw",
     company: "Philadelphia Gas Works",
-    role: "Data Science Intern",
+    role: "Data Scientist",
     period: "May 2024 - Dec 2024",
     startDate: "May 2024",
     endDate: "Dec 2024",
     logo: "/assets/pgw.jpeg",
     description:
       "As the sole Data Science intern of the customer programs department, my roles primarily involved developing predictive models and conducting statistical analyses on PGW's customer data. My responsibilities spanned forecasting energy burdens, monthly customer counts, evaluating the impact of campaigns and informing data-driven communication strategies. I delivered numerous projects, each involving collaboration with cross-functional teams, understanding their requirements, gathering useful data and providing actionable insights and recommendations to stakeholders.",
+    summary:
+      "Sole data scientist in customer programs, forecasting enrollment and energy burden.",
+    highlights: [
+      {
+        text: "Gave program budgets a reliable monthly enrollment forecast",
+        problem: "Assistance-program budgets were planned without a reliable enrollment forecast.",
+        built: "A Prophet time-series model that captures seasonality and external factors.",
+        result: "Under 8% error (MAPE). Used in monthly meetings to set discount-program budgets.",
+        image: "/assets/pgw_prophet.png",
+        metric: { value: "<8%", label: "forecast error" },
+      },
+      {
+        text: "Found what drives assistance sign-ups across the low-income customer base",
+        problem: "Sign-ups for financial assistance were low, and nobody knew why.",
+        built: "Exploratory analysis of 100,000+ customer records in Python, SQL and Tableau.",
+        result: "Showed that age and assistance type drive participation, which led to a customer survey.",
+        image: "/assets/pgw_ebh_analytsis.jpeg",
+        metric: { value: "100K+", label: "customers analysed" },
+      },
+      {
+        text: "Reshaped outreach campaigns with a customer survey that exposed failing channels",
+        problem: "Many eligible customers didn't know the assistance programs existed.",
+        built: "A 900-customer survey with Bellomy Research, joined with customer data.",
+        result: "Found the channels that failed and what each group preferred. Redesigned outreach lifted response by 8%.",
+        metric: { value: "+8%", label: "outreach response" },
+      },
+      {
+        text: "Reached eligible customers before they fell behind on bills, using city government data",
+        problem: "Eligible low-income customers were only found after they struggled to pay.",
+        built: "Matched city government datasets against PGW customer records.",
+        result: "25K new leads for targeted outreach about programs they qualify for.",
+        metric: { value: "25K", label: "new leads found" },
+      },
+      {
+        text: "Showed teams where customers dropped out of recertification, with Tableau dashboards",
+        outcome: "drop-off mapped",
+        problem: "No clear view of energy burden, or where customers dropped out of recertification.",
+        built: "Interactive dashboards with energy-burden forecasts and stage-by-stage drop-off.",
+        result: "Teams could see the worst drop-off stages and plan for upcoming recertifications.",
+        image: "/assets/pgw_energy.jpeg",
+      },
+    ],
+    tags: ["Python", "Prophet", "pandas", "NumPy", "Matplotlib", "Seaborn", "SQL", "Tableau"],
     projects: [
       {
         title:
@@ -164,7 +307,7 @@ export const experiences: Experience[] = [
         businessImpact:
           "The model provided a reliable way to predict monthly enrollments, enabling the organization to plan budgets, allocate resources more effectively, and optimize programs. By accounting for seasonality and external factors, it significantly improved the accuracy of quarterly forecasts and supported smarter decision-making.",
         methodology:
-          "I started with exploratory data analysis (EDA) in Python to identify trends, seasonal patterns, and external factors influencing enrollments. After cleaning and preprocessing the data, I used the Prophet time series model to capture seasonality, achieving a mean absolute percentage error (MAPE) of less than 10%. I fine-tuned the model iteratively by adjusting hyperparameters and incorporating external regressors for improved accuracy.",
+          "I started with exploratory data analysis (EDA) in Python to identify trends, seasonal patterns, and external factors influencing enrollments. After cleaning and preprocessing the data, I used the Prophet time series model to capture seasonality, achieving a mean absolute percentage error (MAPE) of less than 8%. I fine-tuned the model iteratively by adjusting hyperparameters and incorporating external regressors for improved accuracy.",
         tools:
           "I cleaned and preprocessed the data using Python and SQL, then developed the model in Python. The final results were delivered through an interactive Excel dashboard, providing easy access and usability.",
         challenges:
@@ -180,7 +323,7 @@ export const experiences: Experience[] = [
         businessImpact:
           "The analysis helped the organization gain a deeper understanding of its low-income customer base and address critical business questions, such as identifying factors affecting participation rates, evaluating the effectiveness of existing communication strategies, uncovering barriers to program engagement, and determining correlations between demographic or behavioral patterns and program participation.",
         methodology:
-          "I conducted exploratory data analysis (EDA) on a dataset of over 50,000 customers, utilizing pivot tables, scatter plots, histograms, and data grouping to uncover patterns and trends. Correlation analysis was performed to identify key relationships between demographic factors and program participation rates. The data was cleaned and preprocessed in Python, with insights visualized in Tableau.",
+          "I conducted exploratory data analysis (EDA) on a dataset of over 100,000 customers, utilizing pivot tables, scatter plots, histograms, and data grouping to uncover patterns and trends. Correlation analysis was performed to identify key relationships between demographic factors and program participation rates. The data was cleaned and preprocessed in Python, with insights visualized in Tableau.",
         tools:
           "I utilized Python and SQL for data cleaning and preprocessing, with analysis and visualizations created in Tableau.",
         challenges:
@@ -264,6 +407,42 @@ export const experiences: Experience[] = [
     logo: "/assets/jio.jpeg",
     description:
       "I was part of the Design and Architecture team at the company, where I played a pivotal role in developing system designs and architectures based on business requirements. Some of the systems I designed include an online SIM ordering and delivery system, an improved JioPhone sales system, the integration of new telecom regions into the existing architecture, and more. I also oversaw the delivery of these designs, which involved regular meetings with various development teams and resolving any issues that arose until deployment in production. In addition to system design, I developed Python tools for the team to streamline various tasks and reduce issue analysis time.",
+    summary:
+      "Designed telecom systems for India's largest carrier, from spec to production.",
+    highlights: [
+      {
+        text: "Launched doorstep SIM delivery and activation ahead of every other carrier, as its architect",
+        problem: "Customers had to visit a store to get and activate a SIM.",
+        built: "End-to-end design for online ordering, doorstep delivery and face-match fraud checks. Presented to 500+ stakeholders.",
+        result: "Launched ahead of every other carrier, the first service of its kind.",
+        image: "/assets/jio_skyc.jpeg",
+        metric: { value: "1st", label: "to market" },
+      },
+      {
+        text: "Cut audit penalties with Python tools that catch faulty invoices automatically",
+        problem: "Defective invoices were slipping through and triggering audit penalties.",
+        built: "Python tools that pull and check data from invoice PDFs automatically.",
+        result: "90% of defective bills caught, cutting penalty costs and analysis time.",
+        metric: { value: "90%", label: "faulty invoices caught" },
+      },
+      {
+        text: "Standardised every customer-acquisition campaign on one coupon platform I designed",
+        outcome: "one platform",
+        problem: "Each campaign handled coupons its own way, with no shared history.",
+        built: "A central system to generate, validate and track coupons across campaigns.",
+        result: "Standard workflows and less complexity for teams in the field.",
+        image: "/assets/jio_coupon.jpeg",
+      },
+      {
+        text: "Opened JioPhone sales to younger customers with automated ID verification",
+        outcome: "new customer segment",
+        problem: "The sales system had no way to verify and onboard younger customers.",
+        built: "Image-recognition ID checks (Hyperverge) built into the JioPhone sales flow.",
+        result: "JioPhone remains a key revenue line, especially in rural markets.",
+        image: "/assets/jio_jiophone.jpeg",
+      },
+    ],
+    tags: ["System design", "Python", "FastAPI", "SOAP", "Postman", "Tableau"],
     projects: [
       {
         title:
