@@ -4,8 +4,6 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
-import { ModeSwitcher } from "./ModeSwitcher";
-import { useMode } from "./ModeProvider";
 import Link from "next/link";
 
 const navItems = [
@@ -19,17 +17,12 @@ const navItems = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { mode } = useMode();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [mode]);
 
   return (
     <>
@@ -54,42 +47,34 @@ export function Navbar() {
               GS. <span className="font-mono text-xs font-normal text-(--muted-foreground) hidden sm:inline-block">{"// AI Engineer"}</span>
             </Link>
 
-            {/* Mode switcher — absolute center */}
-            <div className="hidden md:block absolute left-1/2 -translate-x-1/2">
-              <ModeSwitcher />
-            </div>
-
             {/* Right side: theme toggle */}
             <div className="hidden md:flex items-center ml-auto">
               <ThemeToggle />
             </div>
 
-            {/* Mobile: mode switcher + theme + hamburger */}
+            {/* Mobile: theme + hamburger */}
             <div className="flex items-center gap-3 md:hidden ml-auto">
-              <ModeSwitcher />
               <ThemeToggle />
-              {mode === "classic" && (
-                <button
-                  onClick={() => setMobileOpen(!mobileOpen)}
-                  className="p-2 rounded-full hover:bg-(--muted)/50 transition-colors text-(--foreground)"
-                  aria-label="Toggle menu"
-                >
-                  {mobileOpen ? (
-                    <X className="w-5 h-5" />
-                  ) : (
-                    <Menu className="w-5 h-5" />
-                  )}
-                </button>
-              )}
+              <button
+                onClick={() => setMobileOpen(!mobileOpen)}
+                className="p-2 rounded-full hover:bg-(--muted)/50 transition-colors text-(--foreground)"
+                aria-label="Toggle menu"
+              >
+                {mobileOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
+              </button>
             </div>
 
           </div>
         </div>
       </motion.header>
 
-      {/* Mobile nav dropdown — only in classic mode */}
+      {/* Mobile nav dropdown */}
       <AnimatePresence>
-        {mobileOpen && mode === "classic" && (
+        {mobileOpen && (
           <motion.div
             initial={{ opacity: 0, y: -10, filter: "blur(5px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}

@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { ModeProvider } from "@/components/ModeProvider";
 import { Navbar } from "@/components/Navbar";
 
 const inter = Inter({
@@ -29,10 +28,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} antialiased`}>
         <ThemeProvider>
-          <ModeProvider>
-            <Navbar />
-            <main className="min-h-[100dvh]">{children}</main>
-          </ModeProvider>
+          <Navbar />
+          <main className="min-h-[100dvh]">{children}</main>
         </ThemeProvider>
       </body>
     </html>
