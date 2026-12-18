@@ -1,10 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Github, BookOpen, MessageSquare } from "lucide-react";
+import { Mail, Linkedin, Github, BookOpen } from "lucide-react";
 import { personal } from "@/data/personal";
 import { SectionHeading } from "./SectionHeading";
-import { useMode } from "./ModeProvider";
 
 const contactLinks = [
   {
@@ -34,8 +33,6 @@ const contactLinks = [
 ];
 
 export function Contact() {
-  const { setMode } = useMode();
-
   return (
     <section id="contact" className="py-24">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
@@ -71,37 +68,6 @@ export function Contact() {
             </motion.a>
           ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.5 }}
-          className="mt-12 p-8 rounded-3xl bg-(--foreground) text-(--background) max-w-2xl"
-        >
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            <div className="w-14 h-14 rounded-2xl bg-(--background)/10 flex items-center justify-center shrink-0">
-              <MessageSquare className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="font-bold text-xl mb-2 tracking-tight">
-                Want to know more?
-              </h3>
-              <p className="text-sm text-(--background)/80 mb-4 font-light leading-relaxed">
-                Switch to conversation mode and ask questions about my projects,
-                skills, and experience and get answers instantly.
-              </p>
-              <button
-                onClick={() => setMode("chat")}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold
-                  bg-(--background) text-(--foreground) hover:opacity-90 transition-opacity"
-              >
-                <MessageSquare className="w-4 h-4" />
-                Switch to Conversation Mode
-              </button>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

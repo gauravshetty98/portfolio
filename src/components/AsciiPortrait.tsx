@@ -1,12 +1,32 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { basePath } from "@/lib/utils";
 import { useInView } from "@/hooks/useInView";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-const RAMP = " .:-=+*#%@";
+// light → dense; long ramp so a high column count still has many tonal steps
+const RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
 const SCR = "!<>-_\\/[]{}=+*^?#@$%&";
+
+/** True when a CSS colour like #faf6f1 is light (so the art should be drawn as dark ink). */
+function isLightColor(c: string) {
+  const m = c.match(/^#([0-9a-f]{6})$/i);
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255 > 0.5;
+}
+
+/** Bumps whenever the theme class on <html> changes, so canvas art can redraw in the new colours. */
+function useThemeVersion() {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    const mo = new MutationObserver(() => setV((n) => n + 1));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    return () => mo.disconnect();
+  }, []);
+  return v;
+}
 
 /**
  * The profile photo redrawn as characters, in the same style as the project
@@ -14,11 +34,12 @@ const SCR = "!<>-_\\/[]{}=+*^?#@$%&";
  * and it scrambles in when scrolled into view. Hover sweeps an accent scan
  * line. With reduced motion it draws once, fully formed.
  */
-export function AsciiPortrait({ cols = 84 }: { cols?: number }) {
+export function AsciiPortrait({ cols = 84, width = 336 }: { cols?: number; width?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [wrapRef, seen] = useInView<HTMLDivElement>(0.2);
   const hover = useRef(false);
   const reduced = useReducedMotion();
+  const themeVersion = useThemeVersion();
 
   useEffect(() => {
     if (!seen) return;
@@ -72,18 +93,21 @@ export function AsciiPortrait({ cols = 84 }: { cols?: number }) {
 
       const cv = canvasRef.current!;
       const dpr = window.devicePixelRatio || 1;
-      const CW = 4, CH = 7.6;
+      // more columns = finer detail; cell size shrinks so the drawn width stays `width` px
+      const CW = width / cols, CH = CW * 1.9;
       cv.width = cols * CW * dpr;
       cv.height = rows * CH * dpr;
       cv.style.width = `${cols * CW}px`;
       cv.style.aspectRatio = `${cols * CW} / ${rows * CH}`;
       const ctx = cv.getContext("2d")!;
       ctx.scale(dpr, dpr);
-      ctx.font = `6.8px ui-monospace, SFMono-Regular, Menlo, monospace`;
       ctx.textBaseline = "top";
       const cs = getComputedStyle(cv);
       const fg = cs.getPropertyValue("--foreground").trim() || "#fafafa";
       const accent = cs.getPropertyValue("--accent").trim() || "#60a5fa";
+      // on a light background, dense characters must mean dark, or the photo reads as a negative
+      const light = isLightColor(cs.getPropertyValue("--background").trim());
+      ctx.font = `${light ? "700 " : ""}${(CH * 0.9).toFixed(2)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
       const order = Array.from({ length: cols * rows }, (_, i) => Math.random() * 0.7 + ((i / cols) | 0) / rows * 0.3);
       const t0 = performance.now();
 
@@ -96,11 +120,11 @@ export function AsciiPortrait({ cols = 84 }: { cols?: number }) {
           for (let x = 0; x < cols; x++) {
             const i = y * cols + x;
             if (bg[i]) continue;
-            const v = lum[i];
+            const v = light ? Math.pow(1 - lum[i], 0.55) : lum[i];
             let ch = RAMP[Math.min(RAMP.length - 1, Math.floor(v * (RAMP.length - 1) + 0.5))];
             if (ch === " ") ch = ".";
             let color = fg;
-            let alpha = 0.25 + 0.75 * v;
+            let alpha = light ? 0.55 + 0.45 * v : 0.25 + 0.75 * v;
             if (order[i] > reveal) continue;
             if (order[i] > reveal - 0.12) { ch = SCR[(Math.random() * SCR.length) | 0]; color = accent; }
             if (hover.current && Math.abs(y / rows - scan) < 0.025) { color = accent; alpha = 1; }
@@ -119,7 +143,7 @@ export function AsciiPortrait({ cols = 84 }: { cols?: number }) {
       el.onmouseleave = () => { hover.current = false; };
     };
     return () => { alive = false; cancelAnimationFrame(raf); };
-  }, [seen, cols, reduced]);
+  }, [seen, cols, width, reduced, themeVersion]);
 
   return (
     <div ref={wrapRef}>

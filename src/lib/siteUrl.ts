@@ -51,7 +51,7 @@ export function portfolioNavigation() {
       skills: `${root}/#skills`,
       contact: `${root}/#contact`,
     },
-    note: "Opening these URLs (or middle-click) loads the site; hash paths match classic layout sections. If the visitor is already in Chat mode, they can use the header toggle to switch to Classic to scroll those sections.",
+    note: "Hash paths match the page sections. Clicking one inside an answer closes the answer view and scrolls the page to that section.",
   };
 }
 

@@ -131,7 +131,7 @@ export function About() {
               <span className="absolute -top-2.5 left-3 bg-(--background) px-2 font-mono text-[10px] uppercase tracking-widest text-(--muted-foreground)">
                 gaurav.jpeg → ascii
               </span>
-              <AsciiPortrait cols={84} />
+              <AsciiPortrait cols={200} width={372} />
             </div>
           </motion.div>
         </div>
